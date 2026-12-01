@@ -41,8 +41,15 @@ public class ChannelService {
 
     public ChannelMember join(Long channelId, Long userId) {
         Channel c = channels.findById(channelId).orElseThrow(() -> Errors.notFound("Channel not found"));
+        workspaceService.requireActiveMember(c.getWorkspaceId(), userId);
+
         return channelMembers.findByChannelIdAndUserId(channelId, userId)
-                .orElseGet(() -> channelMembers.save(new ChannelMember(c.getId(), userId)));
+                .orElseGet(() -> {
+                    if (c.isPrivate()) {
+                        throw Errors.forbidden("Private channels require an existing membership");
+                    }
+                    return channelMembers.save(new ChannelMember(c.getId(), userId));
+                });
     }
 
     public void delete(Long channelId) {

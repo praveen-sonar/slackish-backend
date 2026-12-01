@@ -43,6 +43,14 @@ public class WorkspaceService {
                 .orElseThrow(() -> Errors.forbidden("Not a member of this workspace"));
     }
 
+    public Membership requireActiveMember(Long workspaceId, Long userId) {
+        Membership membership = requireMember(workspaceId, userId);
+        if (!membership.isActive()) {
+            throw Errors.forbidden("Not an active member of this workspace");
+        }
+        return membership;
+    }
+
     public Membership requireAdmin(Long workspaceId, Long userId) {
         Membership m = requireMember(workspaceId, userId);
         if (m.getRole() == Role.MEMBER) {
