@@ -45,8 +45,9 @@ public class ChannelService {
                 .orElseGet(() -> channelMembers.save(new ChannelMember(c.getId(), userId)));
     }
 
-    public void delete(Long channelId) {
+    public void delete(Long channelId, Long userId) {
         Channel c = channels.findById(channelId).orElseThrow(() -> Errors.notFound("Channel not found"));
+        workspaceService.requireAdmin(c.getWorkspaceId(), userId);
         channels.delete(c);
     }
 }

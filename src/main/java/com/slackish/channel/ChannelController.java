@@ -37,7 +37,7 @@ public class ChannelController {
 
     @DeleteMapping("/channels/{channelId}")
     public void delete(@PathVariable Long channelId, @Uid Long uid) {
-        channelService.delete(channelId);
+        channelService.delete(channelId, uid);
     }
 
     private ChannelDtos.ChannelView view(Channel c) {
