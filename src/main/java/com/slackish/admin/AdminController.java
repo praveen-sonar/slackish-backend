@@ -81,7 +81,8 @@ public class AdminController {
     }
 
     @GetMapping("/workspaces/{id}/export")
-    public Map<String, Object> export(@PathVariable Long id) {
+    public Map<String, Object> export(@PathVariable Long id, @Uid Long uid) {
+        workspaceService.requireAdmin(id, uid);
         Map<String, Object> dump = new LinkedHashMap<>();
         dump.put("workspace", workspaces.findById(id).orElse(null));
         List<Membership> ms = memberships.findByWorkspaceId(id);
